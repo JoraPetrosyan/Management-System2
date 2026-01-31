@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th=http://www.thymeleaf.org>
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+</head>
+<body>
+<a href="/books/add">Add Book</a><br>
+Books list
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Year</th>
+        <th>Category</th>
+    </tr>
+    <form method="get" action="/books">
+        Search: <input type="text" name="search">
+        Category:
+        <select name="categoryId">
+            <option value="">All</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c.id}"
+                    th:text="${c.name}">
+            </option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.title}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.year}"></td>
+        <td th:text="${b.genre}"></td>
+        <td>
+            <a th:href="@{/books/delete(id=${b.id})}">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
